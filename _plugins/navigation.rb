@@ -86,8 +86,8 @@ module SparkTsang
         page.data["artifact_nav"] = {
           "total_arts" => all_artifacts.length,
           "current_rank" => index + 1,
-          "prev" => index.positive? ? all_artifacts[index - 1] : nil,
-          "next" => all_artifacts[index + 1]
+          "prev" => all_artifacts[(index - 1) % all_artifacts.length],
+          "next" => all_artifacts[(index + 1) % all_artifacts.length]
         }
       end
 
@@ -155,8 +155,8 @@ module SparkTsang
           page.data["library_nav"] = {
             "total_notes" => total_notes,
             "current_rank" => current_rank,
-            "prev" => index.positive? ? ordered_notes[index - 1] : nil,
-            "next" => ordered_notes[index + 1],
+            "prev" => ordered_notes[(index - 1) % ordered_notes.length],
+            "next" => ordered_notes[(index + 1) % ordered_notes.length],
             "classification" => current_category ? current_category["name"] : "Miscellaneous",
             "same_category_items" => same_category_items
           }

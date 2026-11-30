@@ -97,8 +97,8 @@
         {% assign has_mobile = true %}
       {% endif %}
 
-      {% assign dw = screen.desktop_size[0] %}
-      {% assign dh = screen.desktop_size[1] %}
+      {% assign dw = screen.desktop_size[0] | default: 1672 %}
+      {% assign dh = screen.desktop_size[1] | default: 941 %}
 
       <section class="curated-screen{% if has_mobile %} has-mobile{% endif %}"
                aria-label="{{ screen.alt | default: 'Screen ' | append: forloop.index }}">
@@ -142,8 +142,8 @@
 
         <!-- ============ MOBILE SVG（只喺有 mobile 圖時輸出） ============ -->
         {% if has_mobile %}
-          {% assign mw = screen.mobile_size[0] %}
-          {% assign mh = screen.mobile_size[1] %}
+          {% assign mw = screen.mobile_size[0] | default: 941 %}
+          {% assign mh = screen.mobile_size[1] | default: 1672 %}
           <svg class="screen-mobile"
               viewBox="0 0 {{ mw }} {{ mh }}"
               preserveAspectRatio="none"
