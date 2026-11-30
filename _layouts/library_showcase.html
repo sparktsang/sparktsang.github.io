@@ -311,6 +311,13 @@
 
         if (!isTouchDevice) {
           wrapper.addEventListener('mouseenter', () => {
+            // ★ 一入到嚟就開始計時
+            clearTimeout(wrapper._autoEnter);
+            wrapper._autoEnter = setTimeout(() => {
+              const link = wrapper.querySelector('.click-area');
+              if (link) link.click();
+            }, 5000); // 5秒後自動點擊
+
             const shard = wrapper.querySelector('.obsidian-shard');
             const shortTitle = shard.dataset.shortTitle || shard.dataset.title;
             const desc = shard.dataset.desc || "";
@@ -364,6 +371,7 @@
             testBox.style.left = centerX + 'px';
           });
           wrapper.addEventListener('mouseleave', () => {
+            clearTimeout(wrapper._autoEnter);   // ★ 走開就取消
             testBox.style.display = 'none';
           });
         } else {
