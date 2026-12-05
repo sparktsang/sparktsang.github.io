@@ -17,6 +17,8 @@ screens:
         title: "Prologue"
         mobile:  { x: 286,  y: 1452, w: 330, h: 25 }
   - desktop_image: /assets/images/the_work_in_numbers.avif
+    mobile_image: /assets/images/the_work_in_numbers_mobile.avif
+    mobile_size: [853, 1844]
     alt: "38 DOCUMENTARY LITERATURE; 7 AUTOBIOGRAPHICAL PIECES; 6 CREATIVE MANIFESTOS WITH ACCOMPANYING TOOLS; 93 READING NOTES; 120,000+ CHARACTERS OF HUMAN–AI CREATIVE DIALOGUE"
 ---
 
