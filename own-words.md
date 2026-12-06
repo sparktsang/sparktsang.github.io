@@ -37,4 +37,13 @@ screens:
       url: /life/ho-fah/
       title: "The Ghosts of the Ho Fah Hotel↗"
     anchor: documentary-ho-hah
+
+  - desktop_image: /assets/images/ghost-bus.avif
+    mobile_image: /assets/images/ghost-bus_mobile.avif
+    mobile_size: [853, 1844]
+    alt: The Ghost Bus of Phuket "I was the only foreigner on board, a tiny island in a sea of local life. This wasn't a tourist bus; this was *their* bus. The ride was bumpy, the wind was in my face, and it was the most beautiful journey I’d had all week."
+    full_link:
+      url: /life/ghost-bus
+      title: "The Ghost Bus of Phuket↗"
+    anchor: documentary-ghost-bus
 ---
