@@ -55,6 +55,26 @@
       height: 100%;
     }
 
+    /* Optional overlay artwork, shared across all configured screens. */
+    .curated-overlay {
+      position: absolute;
+      z-index: 5;
+      top: clamp(0px, 0vh, 44px);
+      left: clamp(5px, 2vw, 56px);
+      width: clamp(220px, 30vw, 500px);
+      height: auto;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    @media (max-width: 700px) {
+      .curated-overlay {
+        top: 2vh;
+        left: 5vw;
+        width: min(74vw, 300px);
+      }
+    }
+
     /* 預設：手機 SVG 隱藏 */
     .curated-screen .screen-mobile { display: none; }
 
@@ -184,6 +204,12 @@
               {% endfor %}
             {% endif %}
           </svg>
+        {% endif %}
+
+        {% if screen.overlay %}
+          <img class="curated-overlay"
+               src="{{ screen.overlay | relative_url }}"
+               alt="{{ screen.overlay_alt | default: '' | escape }}">
         {% endif %}
 
       </section>

@@ -32,6 +32,8 @@ screens:
   - desktop_image: /assets/images/ho-fah.avif
     mobile_image: /assets/images/ho-fah_mobile.avif
     mobile_size: [852, 1846]
+    overlay: /assets/images/documentary-literature-25.svg
+    overlay_alt: "Documentary Literature #25"
     alt: 'The Ghosts of the Ho Fah Hotel "The only thing that pulled me back from the undertow of this melancholy vision was the memory of the old woman’s smile—a smile that was resilient, resolute, and without a trace of regret. She had accepted her fate, and still had enough grace left over to satisfy a strange guest, enough spirit to laugh at a man in a towel. It’s just enough to make you not cry."'
     full_link:
       url: /life/ho-fah/
@@ -41,6 +43,8 @@ screens:
   - desktop_image: /assets/images/ghost-bus.avif
     mobile_image: /assets/images/ghost-bus_mobile.avif
     mobile_size: [853, 1844]
+    overlay: /assets/images/documentary-literature-1.svg
+    overlay_alt: "Documentary Literature #1"
     alt: The Ghost Bus of Phuket "I was the only foreigner on board, a tiny island in a sea of local life. This wasn't a tourist bus; this was *their* bus. The ride was bumpy, the wind was in my face, and it was the most beautiful journey I’d had all week."
     full_link:
       url: /life/ghost-bus
@@ -50,6 +54,8 @@ screens:
   - desktop_image: /assets/images/sandeep.avif
     mobile_image: /assets/images/sandeep_mobile.avif
     mobile_size: [853, 1844]
+    overlay: /assets/images/documentary-literature-14.svg
+    overlay_alt: "Documentary Literature #14"
     alt: The Three Walls of Sandeep “Looking back, I don’t think my grand philosophical critique of the system resonated with him. And perhaps that’s for the best. The walls he faces are already so tall, so concrete. He has the freedom to move, but no freedom from the system. I have more freedom from the system, and yet I spend my time critiquing it.”
     full_link:
       url: /life/walls
