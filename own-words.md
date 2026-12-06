@@ -46,4 +46,13 @@ screens:
       url: /life/ghost-bus
       title: "The Ghost Bus of Phuket↗"
     anchor: documentary-ghost-bus
+
+  - desktop_image: /assets/images/sandeep.avif
+    mobile_image: /assets/images/sandeep_mobile.avif
+    mobile_size: [853, 1844]
+    alt: The Three Walls of Sandeep “Looking back, I don’t think my grand philosophical critique of the system resonated with him. And perhaps that’s for the best. The walls he faces are already so tall, so concrete. He has the freedom to move, but no freedom from the system. I have more freedom from the system, and yet I spend my time critiquing it.”
+    full_link:
+      url: /life/walls
+      title: "The Three Walls of Sandeep↗"
+    anchor: documentary-sandeep
 ---
