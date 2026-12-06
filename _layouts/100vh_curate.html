@@ -99,35 +99,40 @@
 
       {% assign dw = screen.desktop_size[0] | default: 1672 %}
       {% assign dh = screen.desktop_size[1] | default: 941 %}
+      {% assign screen_id = 'screen-' | append: forloop.index %}
+      {% if screen.anchor %}
+        {% assign screen_id = screen.anchor %}
+      {% endif %}
 
-      <section class="curated-screen{% if has_mobile %} has-mobile{% endif %}"
+      <section id="{{ screen_id }}"
+               class="curated-screen{% if has_mobile %} has-mobile{% endif %}"
                aria-label="{{ screen.alt | default: 'Screen ' | append: forloop.index }}">
 
         <!-- ============ DESKTOP SVG ============ -->
         <svg class="screen-desktop"
             viewBox="0 0 {{ dw }} {{ dh }}"
-            preserveAspectRatio="xMidYMid slice"
+            preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-label="{{ screen.alt | default: '' }}">
 
           {% if screen.full_link %}
-            <a href="{{ screen.full_link.url | relative_url }}"
+            <a href="{% if screen.full_link.target_anchor %}#{{ screen.full_link.target_anchor }}{% elsif screen.full_link.target_screen %}#screen-{{ screen.full_link.target_screen }}{% else %}{{ screen.full_link.url | relative_url }}{% endif %}"
               {% if screen.full_link.target %}target="{{ screen.full_link.target }}"{% endif %}
               {% if screen.full_link.target == '_blank' %}rel="noopener"{% endif %}>
               <title>{{ screen.full_link.title | default: screen.full_link.url }}</title>
               <image href="{{ screen.desktop_image | relative_url }}"
                     x="0" y="0" width="{{ dw }}" height="{{ dh }}"
-                    preserveAspectRatio="xMidYMid meet"/>
+                    preserveAspectRatio="none"/>
               <rect class="full-cover" x="0" y="0"
                     width="{{ dw }}" height="{{ dh }}" fill="transparent"/>
             </a>
           {% else %}
             <image href="{{ screen.desktop_image | relative_url }}"
                   x="0" y="0" width="{{ dw }}" height="{{ dh }}"
-                  preserveAspectRatio="xMidYMid meet"/>
+                  preserveAspectRatio="none"/>
             {% for hs in screen.hotspots %}
               {% if hs.desktop %}
-                <a href="{{ hs.url | relative_url }}"
+                <a href="{% if hs.target_anchor %}#{{ hs.target_anchor }}{% elsif hs.target_screen %}#screen-{{ hs.target_screen }}{% else %}{{ hs.url | relative_url }}{% endif %}"
                   {% if hs.target %}target="{{ hs.target }}"{% endif %}
                   {% if hs.target == '_blank' %}rel="noopener"{% endif %}>
                   <title>{{ hs.title | default: hs.url }}</title>
@@ -151,7 +156,7 @@
               aria-label="{{ screen.alt | default: '' }}">
 
             {% if screen.full_link %}
-              <a href="{{ screen.full_link.url | relative_url }}"
+              <a href="{% if screen.full_link.target_anchor %}#{{ screen.full_link.target_anchor }}{% elsif screen.full_link.target_screen %}#screen-{{ screen.full_link.target_screen }}{% else %}{{ screen.full_link.url | relative_url }}{% endif %}"
                 {% if screen.full_link.target %}target="{{ screen.full_link.target }}"{% endif %}
                 {% if screen.full_link.target == '_blank' %}rel="noopener"{% endif %}>
                 <title>{{ screen.full_link.title | default: screen.full_link.url }}</title>
@@ -167,7 +172,7 @@
                     preserveAspectRatio="xMidYMid meet"/>
               {% for hs in screen.hotspots %}
                 {% if hs.mobile %}
-                  <a href="{{ hs.url | relative_url }}"
+                  <a href="{% if hs.target_anchor %}#{{ hs.target_anchor }}{% elsif hs.target_screen %}#screen-{{ hs.target_screen }}{% else %}{{ hs.url | relative_url }}{% endif %}"
                     {% if hs.target %}target="{{ hs.target }}"{% endif %}
                     {% if hs.target == '_blank' %}rel="noopener"{% endif %}>
                     <title>{{ hs.title | default: hs.url }}</title>
@@ -186,6 +191,23 @@
   </main>
 
   {% include footer.html %}
+
+  <script>
+    document.querySelectorAll('.curated-screen svg a[href]').forEach((link) => {
+      const url = new URL(link.getAttribute('href'), window.location.href);
+      const isSamePage = url.origin === window.location.origin
+        && url.pathname === window.location.pathname
+        && url.search === window.location.search;
+
+      link.setAttribute('target', isSamePage ? '_self' : '_blank');
+
+      if (!isSamePage) {
+        link.setAttribute('rel', 'noopener');
+      } else {
+        link.removeAttribute('rel');
+      }
+    });
+  </script>
 
 </body>
 </html>
