@@ -1,0 +1,9 @@
+{% assign overlay_position = include.artwork.overlay_position[include.variant] %}
+{% if include.artwork.overlay and overlay_position %}
+  <image href="{{ include.artwork.overlay | relative_url }}"
+         x="{{ overlay_position.x }}" y="{{ overlay_position.y }}"
+         width="{{ overlay_position.width }}" height="{{ overlay_position.height }}"
+         preserveAspectRatio="xMinYMin meet"
+         opacity="0.92" pointer-events="none"
+         aria-label="{{ include.artwork.overlay_alt | default: '' | escape }}" />
+{% endif %}

@@ -1,0 +1,31 @@
+{% assign artwork = include.artwork %}
+{% assign desktop_image = artwork.desktop_image | relative_url %}
+{% assign mobile_image = artwork.mobile_image | default: artwork.desktop_image | relative_url %}
+
+<div class="curated-navi__artwork">
+  {% if artwork.full_link %}
+    <a href="{% if artwork.full_link.target_anchor %}#{{ artwork.full_link.target_anchor }}{% elsif artwork.full_link.target_screen %}#screen-{{ artwork.full_link.target_screen }}{% else %}{{ artwork.full_link.url | relative_url }}{% endif %}"
+       {% if artwork.full_link.target %}target="{{ artwork.full_link.target }}"{% endif %}
+       {% if artwork.full_link.target == '_blank' %}rel="noopener"{% endif %}>
+  {% endif %}
+
+  {% assign desktop_width = artwork.desktop_size[0] | default: 1672 %}
+  {% assign desktop_height = artwork.desktop_size[1] | default: 941 %}
+  <svg class="curated-navi__desktop" viewBox="0 0 {{ desktop_width }} {{ desktop_height }}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ artwork.alt | default: '' | escape }}">
+    <title>{{ artwork.alt | default: artwork.full_link.title | escape }}</title>
+    <image href="{{ desktop_image }}" x="0" y="0" width="{{ desktop_width }}" height="{{ desktop_height }}" preserveAspectRatio="none" />
+    {% include curated_overlay_layer.html artwork=artwork variant="desktop" %}
+  </svg>
+
+  {% if artwork.mobile_image %}
+    {% assign mobile_width = artwork.mobile_size[0] | default: 941 %}
+    {% assign mobile_height = artwork.mobile_size[1] | default: 1672 %}
+    <svg class="curated-navi__mobile" viewBox="0 0 {{ mobile_width }} {{ mobile_height }}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ artwork.alt | default: '' | escape }}">
+      <title>{{ artwork.alt | default: artwork.full_link.title | escape }}</title>
+      <image href="{{ mobile_image }}" x="0" y="0" width="{{ mobile_width }}" height="{{ mobile_height }}" preserveAspectRatio="xMidYMid meet" />
+      {% include curated_overlay_layer.html artwork=artwork variant="mobile" %}
+    </svg>
+  {% endif %}
+
+  {% if artwork.full_link %}</a>{% endif %}
+</div>

@@ -55,26 +55,6 @@
       height: 100%;
     }
 
-    /* Optional overlay artwork, shared across all configured screens. */
-    .curated-overlay {
-      position: absolute;
-      z-index: 5;
-      top: clamp(0px, 0vh, 44px);
-      left: clamp(5px, 2vw, 56px);
-      width: clamp(220px, 30vw, 500px);
-      height: auto;
-      opacity: 0.92;
-      pointer-events: none;
-    }
-
-    @media (max-width: 700px) {
-      .curated-overlay {
-        top: 2vh;
-        left: 5vw;
-        width: min(74vw, 300px);
-      }
-    }
-
     /* 預設：手機 SVG 隱藏 */
     .curated-screen .screen-mobile { display: none; }
 
@@ -110,7 +90,8 @@
   {% include header.html %}
 
   <main class="curated-gallery">
-    {% for screen in page.screens %}
+    {% for screen_entry in page.screens %}
+      {% assign screen = site.data.curated_artworks[screen_entry] | default: screen_entry %}
 
       {% assign has_mobile = false %}
       {% if screen.mobile_image and screen.mobile_image != "" %}
@@ -143,6 +124,7 @@
               <image href="{{ screen.desktop_image | relative_url }}"
                     x="0" y="0" width="{{ dw }}" height="{{ dh }}"
                     preserveAspectRatio="none"/>
+              {% include curated_overlay_layer.html artwork=screen variant="desktop" %}
               <rect class="full-cover" x="0" y="0"
                     width="{{ dw }}" height="{{ dh }}" fill="transparent"/>
             </a>
@@ -150,6 +132,7 @@
             <image href="{{ screen.desktop_image | relative_url }}"
                   x="0" y="0" width="{{ dw }}" height="{{ dh }}"
                   preserveAspectRatio="none"/>
+            {% include curated_overlay_layer.html artwork=screen variant="desktop" %}
             {% for hs in screen.hotspots %}
               {% if hs.desktop %}
                 <a href="{% if hs.target_anchor %}#{{ hs.target_anchor }}{% elsif hs.target_screen %}#screen-{{ hs.target_screen }}{% else %}{{ hs.url | relative_url }}{% endif %}"
@@ -182,14 +165,16 @@
                 <title>{{ screen.full_link.title | default: screen.full_link.url }}</title>
                 <image href="{{ screen.mobile_image | relative_url }}"
                       x="0" y="0" width="{{ mw }}" height="{{ mh }}"
-                      preserveAspectRatio="xMidYMid meet"/>
+                      preserveAspectRatio="none"/>
+                {% include curated_overlay_layer.html artwork=screen variant="mobile" %}
                 <rect class="full-cover" x="0" y="0"
                       width="{{ mw }}" height="{{ mh }}" fill="transparent"/>
               </a>
             {% else %}
               <image href="{{ screen.mobile_image | relative_url }}"
                     x="0" y="0" width="{{ mw }}" height="{{ mh }}"
-                    preserveAspectRatio="xMidYMid meet"/>
+                    preserveAspectRatio="none"/>
+              {% include curated_overlay_layer.html artwork=screen variant="mobile" %}
               {% for hs in screen.hotspots %}
                 {% if hs.mobile %}
                   <a href="{% if hs.target_anchor %}#{{ hs.target_anchor }}{% elsif hs.target_screen %}#screen-{{ hs.target_screen }}{% else %}{{ hs.url | relative_url }}{% endif %}"
@@ -204,12 +189,6 @@
               {% endfor %}
             {% endif %}
           </svg>
-        {% endif %}
-
-        {% if screen.overlay %}
-          <img class="curated-overlay"
-               src="{{ screen.overlay | relative_url }}"
-               alt="{{ screen.overlay_alt | default: '' | escape }}">
         {% endif %}
 
       </section>

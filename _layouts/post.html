@@ -125,6 +125,50 @@
 			color: #f0f0f0;          /* 滑鼠懸停時變色 */
 			text-decoration: underline;
 		}
+
+		.curated-navi {
+			margin: 3rem 0;
+		}
+		.curated-navi__label {
+			margin: 0 0 1rem;
+			text-align: left;
+		}
+		.curated-navi__artwork {
+			position: relative;
+			width: 100%;
+		}
+		.curated-navi__artwork a {
+			display: block;
+		}
+		.curated-navi__artwork svg {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+		.curated-navi__mobile {
+			display: none !important;
+		}
+		.curated-navi__artwork img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+		.curated-navi__overlay {
+			position: absolute;
+			top: 2%;
+			left: 2%;
+			width: 30%;
+			max-width: 500px;
+			pointer-events: none;
+		}
+		@media (max-width: 900px) {
+			.curated-navi__desktop {
+				display: none !important;
+			}
+			.curated-navi__mobile {
+				display: block !important;
+			}
+		}
 	</style>
 
 {% include head.html %}
@@ -365,6 +409,17 @@
 		</style>
 				
 		{% if page.category == "Life" %}
+			{% if page.curated_navi.artwork %}
+				{% assign curated_navi_artwork = site.data.curated_artworks[page.curated_navi.artwork] %}
+				{% if curated_navi_artwork %}
+				<section class="curated-navi" aria-label="{{ page.curated_navi.text | default: 'WHAT COMES NEXT:' | escape }}">
+					<hr />
+					<br><p class="curated-navi__label"><em>{{ page.curated_navi.text | default: "WHAT COMES NEXT:" | escape }}</em></p><br>
+					{% include curated_navi_artwork.html artwork=curated_navi_artwork %}
+				</section>
+				{% endif %}
+			{% endif %}
+
 			<div class="life-nav-container">
 				
 				<div class="life-nav-side">
