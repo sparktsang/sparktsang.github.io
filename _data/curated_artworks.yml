@@ -54,9 +54,65 @@ documentary-ade-trilogy:
   desktop_size: [1672, 941]
   mobile_image: /assets/images/ade_trilogy_mobile.avif
   mobile_size: [1584, 3432]
+  overlay: /assets/images/documentary-literature-30-31-34.svg
+  overlay_position:
+    desktop: { x: "2%", y: "0%", width: "30%", height: "7.1073%" }
+    mobile: { x: "5%", y: "2%", width: "74%", height: "4.5641%" }
+  overlay_alt: "Documentary Literature #30, #31, #34"
   alt: >-
     The Ade Trilogy I. The Gospel of the Psychedelic Buddha “Perhaps the world no longer needs to oppress anyone. It only needs to persuade us that there is nothing left to free. We have all learned how to self-medicate, how to build our own beautiful cages, and how to lock the door from the inside. II. The Sunlit Cage: On the Tyranny of the Inner Voice “The prophets of our time speak of one-person, billion-dollar companies, empowered by this new technology. They were early. The one-person religion had arrived first, and it was already blooming everywhere.” III. How to Educate a God: Notes on a War of Enlightenment “I had just witnessed a preview of the coming war: a war not against ignorance, but against a new kind of knowledge. A war where reason itself would be used as the most effective weapon against reason.”
   full_link:
     url: /life/ade
     title: "The Ade Trilogy↗"
   anchor: documentary-ade-trilogy
+
+documentary-tshepo:
+  desktop_image: /assets/images/tshepo.avif
+  desktop_size: [1672, 941]
+  mobile_image: /assets/images/tshepo_mobile.avif
+  mobile_size: [852, 1846]
+  overlay: /assets/images/documentary-literature-32.svg
+  overlay_position:
+    desktop: { x: "2%", y: "0%", width: "30%", height: "7.1073%" }
+    mobile: { x: "5%", y: "2%", width: "74%", height: "4.5641%" }
+  overlay_alt: "Documentary Literature #32"
+  alt: >-
+    The Body and the System “He was no longer just broke. He was trapped. His body, once his greatest asset, was now his greatest liability—a vessel that required feeding, a stationary target in a world that had left him with nowhere else to go.”
+  full_link:
+    url: /life/tshepo
+    title: "The Body and the System↗"
+  anchor: documentary-tshepo
+
+documentary-vulture:
+  desktop_image: /assets/images/vulture.avif
+  desktop_size: [1672, 941]
+  mobile_image: /assets/images/vulture_mobile.avif
+  mobile_size: [852, 1846]
+  overlay: /assets/images/documentary-literature-35.svg
+  overlay_position:
+    desktop: { x: "2%", y: "0%", width: "30%", height: "7.1073%" }
+    mobile: { x: "5%", y: "2%", width: "74%", height: "4.5641%" }
+  overlay_alt: "Documentary Literature #35"
+  alt: >-
+    The Vulture and the Witness “We believe our own narratives to be just, our own reasons to be true. There is no extradition treaty between our minds, no right to cross-examination, no obligation to explain. There are only eight billion solitary courtrooms, each handing down its own unappealable judgments.”
+  full_link:
+    url: /life/vulture
+    title: "The Vulture and the Witness↗"
+  anchor: documentary-vulture
+
+documentary-zak:
+  desktop_image: /assets/images/zak.avif
+  desktop_size: [1672, 941]
+  mobile_image: /assets/images/zak_mobile.avif
+  mobile_size: [852, 1846]
+  overlay: /assets/images/documentary-literature-38.svg
+  overlay_position:
+    desktop: { x: "2%", y: "0%", width: "30%", height: "7.1073%" }
+    mobile: { x: "5%", y: "2%", width: "74%", height: "4.5641%" }
+  overlay_alt: "Documentary Literature #38"
+  alt: >-
+    The Algorithm of the Human “What is the line between a revolutionary and an opportunist? When you use the logic of the system you claim to despise in order to achieve your grand goal, are you still a revolutionary? Or have you just become a more efficient, more philosophically-justified version of the very thing you are fighting against?”
+  full_link:
+    url: /life/zak
+    title: "The Algorithm of the Human↗"
+  anchor: documentary-zak

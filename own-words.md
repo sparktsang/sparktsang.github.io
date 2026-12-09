@@ -33,4 +33,6 @@ screens:
   - documentary-ghost-bus
   - documentary-sandeep
   - documentary-ade-trilogy
+  - documentary-tshepo
+  - documentary-zak
 ---
