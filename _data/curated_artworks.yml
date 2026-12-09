@@ -48,3 +48,15 @@ documentary-sandeep:
     url: /life/walls
     title: "The Three Walls of Sandeep↗"
   anchor: documentary-sandeep
+
+documentary-ade-trilogy:
+  desktop_image: /assets/images/ade_trilogy.avif
+  desktop_size: [1672, 941]
+  mobile_image: /assets/images/ade_trilogy_mobile.avif
+  mobile_size: [1584, 3432]
+  alt: >-
+    The Ade Trilogy I. The Gospel of the Psychedelic Buddha “Perhaps the world no longer needs to oppress anyone. It only needs to persuade us that there is nothing left to free. We have all learned how to self-medicate, how to build our own beautiful cages, and how to lock the door from the inside. II. The Sunlit Cage: On the Tyranny of the Inner Voice “The prophets of our time speak of one-person, billion-dollar companies, empowered by this new technology. They were early. The one-person religion had arrived first, and it was already blooming everywhere.” III. How to Educate a God: Notes on a War of Enlightenment “I had just witnessed a preview of the coming war: a war not against ignorance, but against a new kind of knowledge. A war where reason itself would be used as the most effective weapon against reason.”
+  full_link:
+    url: /life/ade
+    title: "The Ade Trilogy↗"
+  anchor: documentary-ade-trilogy

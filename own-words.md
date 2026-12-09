@@ -32,4 +32,5 @@ screens:
   - documentary-ho-fah
   - documentary-ghost-bus
   - documentary-sandeep
+  - documentary-ade-trilogy
 ---
