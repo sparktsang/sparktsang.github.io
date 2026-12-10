@@ -27,6 +27,22 @@ screens:
         title: "↓"
         desktop: { x: 210, y: 113, w: 296, h: 217 }
         mobile:  { x: 242,  y: 172, w: 367, h: 236 }
+      - url: /life/childhood/
+        title: "Autobiography↗"
+        desktop: { x: 660, y: 73, w: 360, h: 199 }
+        mobile:  { x: 207,  y: 496, w: 440, h: 216 }
+      - url: /library/
+        title: "Library↗"
+        desktop: { x: 688, y: 328, w: 308, h: 151 }
+        mobile:  { x: 232,  y: 1113, w: 385, h: 187 }
+      - url: /artifacts/
+        title: "Artifacts↗"
+        desktop: { x: 1137, y: 117, w: 435, h: 199 }
+        mobile:  { x: 150,  y: 789, w: 551, h: 214 }
+      - url: /library/design
+        title: "The Dialogue↗"
+        desktop: { x: 213, y: 562, w: 1255, h: 236 }
+        mobile:  { x: 61,  y: 1402, w: 744, h: 279 }
     anchor: work-in-numbers
 
   - documentary-ho-fah
