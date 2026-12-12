@@ -9,6 +9,7 @@ description: |
   Pouring rain outside a four-table restaurant before prom. A post deleted five minutes in because the likes didn't come. Headphones slipped on behind a coughing stranger mid-flight; a stack of paper plates left at a struggling friend's door.  
   Moving through these lived-in moments—from silent-treatment roommates to boxes of breakup memories—these notes on <em>The Let Them Theory</em> trace what happens the moment you unclench your fist.  
 image: assets/bookcover/let-them.avif
+infographic: assets/images/let-them-info.avif
 audio: https://od.lk/s/ODdfNDg5NDQwNzVfUmw2amg/let-them.m4a
 ---
 

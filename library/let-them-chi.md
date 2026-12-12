@@ -12,6 +12,7 @@ description: |
 permalink: /library/let-them/chi/
 language: chi
 image: assets/bookcover/let-them-chi.avif
+infographic: assets/images/let-them-info.avif
 audio: https://od.lk/s/ODdfNDg5NDQwNzVfUmw2amg/let-them.m4a
 ---
 
