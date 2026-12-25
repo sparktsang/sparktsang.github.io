@@ -10,7 +10,7 @@ description: |
   <a href="#manifesto" class="curator-link">Reading is one way I pursue that ambition.</a>
 foot: |
   After reading countless books, I eventually discovered that...
-  <a href="/life" class="curator-link" target="_blank">I was the book most worthy to read.</a>
+  <a href="/own-words" class="curator-link" target="_blank">I was the book most worthy to read.</a>
 
   
   
@@ -20,7 +20,7 @@ foot: |
 mobile_foot: |
   After reading countless books, 
   I eventually discovered that...
-  <a href="/life" class="curator-link" target="_blank">I was the book most worthy to read.</a>
+  <a href="/own-words" class="curator-link" target="_blank">I was the book most worthy to read.</a>
 
   
   

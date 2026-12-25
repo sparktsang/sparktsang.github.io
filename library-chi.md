@@ -19,7 +19,7 @@ mobile_description: |
   永恆追求、永恆餓渴的心。</a>
 foot: |
   閱卷無數，始知…
-  <a href="/life" target="_blank" class="curator-link">自己才是那卷最值一讀的書。</a>
+  <a href="/own-words" target="_blank" class="curator-link">自己才是那卷最值一讀的書。</a>
 
   
   
